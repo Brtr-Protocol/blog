@@ -1,5 +1,6 @@
-export const SITE_TITLE = 'brtr blog';
-export const SITE_DESCRIPTION = 'Insights, updates, and deep dives from the brtr team.';
+export const SITE_TITLE = 'brtr Blog';
+export const SITE_DESCRIPTION =
+	'Official brtr Blog: product updates, protocol announcements, and deep dives into cross-chain OTC trading.';
 
 export const SOCIAL_LINKS = {
 	twitter: 'https://x.com/brtrworld',
