@@ -1,4 +1,4 @@
-export const SITE_TITLE = 'brtr Blog';
+export const SITE_TITLE = 'Brtr | Blog';
 export const SITE_DESCRIPTION =
 	'Official brtr Blog: product updates, protocol announcements, and deep dives into cross-chain OTC trading.';
 
