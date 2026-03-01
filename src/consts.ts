@@ -1,5 +1,8 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+export const SITE_TITLE = 'brtr blog';
+export const SITE_DESCRIPTION = 'Insights, updates, and deep dives from the brtr team.';
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const SOCIAL_LINKS = {
+	twitter: 'https://x.com/brtrworld',
+	github: 'https://github.com/brtr-protocol',
+	discord: 'https://discord.gg/NVAk2aVt',
+};

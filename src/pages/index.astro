@@ -1,8 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 4);
 ---
 
 <!doctype html>
@@ -10,39 +17,60 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
-	<body>
+	<body class="bg-background text-foreground min-h-screen">
 		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+		<main class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+			<!-- Hero -->
+			<section class="mb-16 text-center">
+				<h1 class="text-5xl sm:text-6xl mb-4 flex items-baseline justify-center">
+					<span class="text-foreground" style="font-family: 'Righteous', sans-serif; letter-spacing: -0.02em;">brtr</span>
+					<span class="text-muted-foreground/50 ml-1" style="font-family: 'Outfit', sans-serif; font-weight: 300; letter-spacing: 0.02em;"> | Blog</span>
+				</h1>
+				<p class="text-lg text-muted-foreground max-w-xl mx-auto">
+					Insights, updates, and deep dives from the brtr team.
+				</p>
+			</section>
+
+			<!-- Latest Posts -->
+			<section>
+				<div class="flex items-center justify-between mb-8">
+					<h2 class="font-mono text-sm font-semibold uppercase tracking-wider text-primary">
+						Latest Posts
+					</h2>
+					<a
+						href="/blog"
+						class="font-mono text-sm text-muted-foreground hover:text-primary transition-colors no-underline"
+					>
+						View all &rarr;
+					</a>
+				</div>
+
+				<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+					{posts.map((post) => (
+						<a
+							href={`/blog/${post.id}/`}
+							class="group block rounded-lg border border-border bg-card p-5 no-underline transition-all duration-200 hover:border-[rgba(16,185,129,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_40px_rgba(16,185,129,0.08)]"
+						>
+							{post.data.heroImage && (
+								<Image
+									width={720}
+									height={360}
+									src={post.data.heroImage}
+									alt=""
+									class="w-full rounded-md border border-border mb-4 object-cover aspect-video"
+								/>
+							)}
+							<h3 class="text-lg font-semibold text-foreground group-hover:text-primary transition-colors mb-2">
+								{post.data.title}
+							</h3>
+							<p class="text-sm text-muted-foreground mb-3 line-clamp-2">
+								{post.data.description}
+							</p>
+							<FormattedDate date={post.data.pubDate} />
+						</a>
+					))}
+				</div>
+			</section>
 		</main>
 		<Footer />
 	</body>

@@ -6,7 +6,7 @@ interface Props {
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>
+<time datetime={date.toISOString()} class="font-mono text-sm text-[rgba(255,255,255,0.45)]">
 	{
 		date.toLocaleDateString('en-us', {
 			year: 'numeric',
